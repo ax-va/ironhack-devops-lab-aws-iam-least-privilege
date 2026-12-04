@@ -47,7 +47,7 @@ Before changing anything, look at the account like an auditor would.
 1. Open the **IAM** service. In the **left-hand menu** click **Dashboard** (the first entry, above Access management). On that page, find the **Security recommendations** card.
 2. Open **Users** and **User groups**. How many exist? The whole course shares this one account, so you will see your classmates' users too. Find yours (the user you signed in with). Which identities here belong to people, and which to machines?
 3. Note the **Account ID** (top right, under your name). Write it down, you will need it.
-4. Find the **sign-in URL for IAM users** in the **AWS Account** card of that same Dashboard page. It uses the account alias, or the 12-digit ID if there is none. **Do not create or change the alias**: an account has only one, and it belongs to everybody. Copy the URL, you need it in Part 3.
+4. Find the **sign-in URL for IAM users** in the **AWS Account** card, on the **right-hand side** of that same Dashboard page (top right, next to the Security recommendations; the card also shows the Account ID and the account alias). The line is called **Sign-in URL for IAM users in this account**. It uses the account alias, or the 12-digit ID if there is none. **Do not create or change the alias**: an account has only one, and it belongs to everybody. Copy the URL, you need it in Part 3.
 5. **Your handle.** Everyone shares this account, so every name you create in this lab carries a short **handle** (your IAM user name, lowercase, up to 14 characters). In a terminal (or AWS CloudShell, after cloning your fork) run `bash .lab/handle.sh` and write the result down. Wherever this page says `<handle>`, use it, and never touch something that carries someone else's.
 
 > **Think**
