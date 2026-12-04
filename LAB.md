@@ -96,7 +96,9 @@ Create the policy **`ClippyDeveloperPolicy-<handle>`** (tag it `student = <handl
 > **Predict**
 > Edit one statement in the JSON editor so `"Resource"` is `"*"` instead of your bucket ARN, but do not save. What do you expect to change in the validation panel? Look, and write down what happened. Then undo your change.
 
-> **Stuck?** Reference policy (replace the bucket name with yours). Compare it with your own. Differences are fine as long as you can explain them:
+> **Stuck?** Reference policy. Compare it with your own. Differences are fine as long as you can explain them.
+>
+> **Replace both `clippy-uploads-<handle>-<digits>` with the exact name of the uploads bucket you created**, handle and digits included (for example `clippy-uploads-maria-0042`). If you paste it as it is, the policy points at a bucket that does not exist and Sam will be denied on everything in Part 3. Look at the bucket's real name in the S3 console and copy it.
 >
 > ```json
 > {
@@ -105,10 +107,10 @@ Create the policy **`ClippyDeveloperPolicy-<handle>`** (tag it `student = <handl
 >     { "Sid": "SeeServers", "Effect": "Allow", "Action": ["ec2:Describe*"], "Resource": "*" },
 >     { "Sid": "OneBucketOnly", "Effect": "Allow",
 >       "Action": ["s3:ListBucket", "s3:GetBucketLocation"],
->       "Resource": "arn:aws:s3:::clippy-uploads-XXXX" },
+>       "Resource": "arn:aws:s3:::clippy-uploads-<handle>-<digits>" },
 >     { "Sid": "ObjectsInThatBucket", "Effect": "Allow",
 >       "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
->       "Resource": "arn:aws:s3:::clippy-uploads-XXXX/*" },
+>       "Resource": "arn:aws:s3:::clippy-uploads-<handle>-<digits>/*" },
 >     { "Sid": "ClippySecretsOnly", "Effect": "Allow",
 >       "Action": ["secretsmanager:GetSecretValue", "secretsmanager:DescribeSecret"],
 >       "Resource": "arn:aws:secretsmanager:*:*:secret:clippy/*" },
@@ -149,7 +151,7 @@ A policy that looks right on paper can still be wrong. Test it for real.
 | 1 | Open **EC2 -> Instances** |
 | 2 | Click **Launch instances** and try to launch any instance |
 | 3 | Open S3 in the console. What does the bucket list page say? |
-| 4 | Open your **uploads** bucket directly by pasting this URL (use your bucket name and Region): `https://s3.console.aws.amazon.com/s3/buckets/clippy-uploads-<handle>-XXXX` |
+| 4 | Open your **uploads** bucket directly by pasting this URL (use your bucket name and Region): `https://s3.console.aws.amazon.com/s3/buckets/clippy-uploads-<handle>-<digits>` |
 | 5 | Upload a new file to the uploads bucket, then download it |
 | 6 | Try to open the **finance** bucket the same way |
 | 7 | Open **IAM -> Users** |
