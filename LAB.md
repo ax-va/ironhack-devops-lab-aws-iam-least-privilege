@@ -69,6 +69,9 @@ IAM only matters if there is something worth protecting. Create two S3 buckets (
 
 Tag each bucket `student = <handle>`. Upload any small file to each.
 
+> **Tip**
+> The 4 digits can be anything you like, for example `0042`. They exist only because S3 bucket names are **global**: no two buckets in the whole world can share a name, so if `clippy-uploads-<handle>` were already taken by somebody else, AWS would refuse yours. Use the same digits for both buckets, and write them down.
+
 ### 2.2 The developer group
 
 Create the user group `Clippy-Developers-<handle>` (IAM -> User groups). Do not attach anything yet.
