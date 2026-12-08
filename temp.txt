@@ -1,0 +1,46 @@
+Predict — Principle of Least Privilege
+1. The developer could delete important files from production S3 buckets using `s3:DeleteObject`.
+2. The developer could delete empty S3 buckets using `s3:DeleteBucket`.
+3. The developer could modify bucket policies using `s3:PutBucketPolicy`, 
+potentially granting unauthorized access to sensitive data.
+
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "ReadClippySecrets",
+            "Effect": "Allow",
+            "Action": "secretsmanager:GetSecretValue",
+            "Resource": "arn:aws:secretsmanager:*:*:secret:clippy/*"
+        },
+        {
+            "Sid": "ReadWriteClippyUploads",
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetObject",
+                "s3:PutObject"
+            ],
+            "Resource": "arn:aws:s3:::clippy-uploads/*"
+        },
+        {
+            "Sid": "PublishClippyMetrics",
+            "Effect": "Allow",
+            "Action": "cloudwatch:PutMetricData",
+            "Resource": "*"
+        }
+    ]
+}
+
+"Resource": "arn:aws:secretsmanager:*:*:secret:clippy/*"
+"Resource": "arn:aws:s3:::clippy-uploads/*"
+
+An IAM role assumed through OIDC is safer 
+because GitHub Actions does not need to store long-lived AWS access keys. 
+Instead, it obtains short-lived temporary credentials. 
+The trust policy restricts which repository can assume the role. 
+If a stored access key is leaked, an attacker can use it until it is revoked. 
+With OIDC, stolen temporary credentials expire automatically, 
+reducing the exposure window. 
+However, a compromised trusted workflow may still obtain new credentials.
+
+Sign-In: https://daniel-aws-cert26.signin.aws.amazon.com/console
